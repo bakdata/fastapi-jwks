@@ -7,14 +7,15 @@ local linters = new Mapping<String, Step> {
     glob = List("pyproject.toml", "uv.lock")
     check = "uv lock --check"
   }
-  ["ruff-check"] = Builtins.ruff
+  ["ruff-check"] = (Builtins.ruff) {
+    // hk parses diagnostics from ruff's `full` format, not the `grouped` one set in pyproject.toml
+    env { ["RUFF_OUTPUT_FORMAT"] = "full" }
+  }
   ["ruff-format"] = (Builtins.ruff_format) {
     depends = "ruff-check"
   }
-  ["jactionlint"] {
-    glob = List(".github/**")
-    check = "jactionlint --pyflakes="
-  }
+  ["jactionlint"] = Builtins.jactionlint
+  ["hk-validate"] = Builtins.hk_validate
   ["ty"] = (Builtins.ty) {
     check = "ty check"
   }
