@@ -23,14 +23,25 @@ jobs:
         with:
           version-file: .tool-versions
 
+      - name: Install tools
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        env:
+          MISE_NO_HOOKS: "1"
+        with:
+          version: ${{ vars.MISE_VERSION }}
+          install_args: "hk"
+
       - name: Check uv.lock
-        run: uv lock --check
+        run: uv run --frozen hk check --all --github-annotations --step uv-lock
 
       - name: Lint (ruff)
-        run: uv run --frozen ruff check . --config pyproject.toml --no-fix --output-format=github
+        run: uv run --frozen hk check --all --github-annotations --step ruff-check
 
       - name: Typing (ty)
-        run: uv run --frozen ty check --output-format=github
+        run: uv run --frozen hk check --all --github-annotations --step ty
+
+      - name: Validate hk.pkl
+        run: uv run --frozen hk check --all --github-annotations --step hk-validate
 
   format:
     name: Format
@@ -43,11 +54,24 @@ jobs:
         with:
           version-file: .tool-versions
 
+      - name: Install tools
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        env:
+          MISE_NO_HOOKS: "1"
+        with:
+          version: ${{ vars.MISE_VERSION }}
+          install_args: "hk dprint"
+
       - name: ruff
-        run: uv run --frozen ruff format --check
+        run: uv run --frozen hk check --all --github-annotations --step ruff-format
 
       - name: dprint
-        uses: dprint/check@v2.7
+        run: uv run --frozen hk check --all --github-annotations --step dprint
+
+      - name: Remaining hk steps
+        run: uv run --frozen hk check --all --github-annotations
+          --skip-step uv-lock --skip-step ruff-check --skip-step ty --skip-step hk-validate
+          --skip-step ruff-format --skip-step dprint --skip-step jactionlint
 
   test:
     name: Test
