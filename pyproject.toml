@@ -64,4 +64,4 @@ ignore = [
 ]
 
 [tool.pytest]
-addopts = ["--cov={fastapi_jwks}", "--cov-report", "term-missing"]
+addopts = ["--cov=fastapi_jwks", "--cov-report", "term-missing"]
