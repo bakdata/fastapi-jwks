@@ -1,39 +1,45 @@
 version: 2
 
 updates:
-  - package-ecosystem: "uv"
-    directory: "/"
-    versioning-strategy: increase-if-necessary
-    schedule:
-      interval: "weekly"
-    commit-message:
-      prefix: chore
-      include: scope
-    # Group by dependency type. Only group minor and patch updates. Open separate PRs for major updates.
-    groups:
-      main-deps:
-        dependency-type: "production"
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
-      dev-deps:
-        dependency-type: "development"
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
-
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-    commit-message:
-      prefix: "ci"
-      include: "scope"
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "bakdata/ci-templates*"
     groups:
       github-actions:
         patterns:
           - "*"
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    versioning-strategy: "increase-if-necessary"
+    groups:
+      production:
+        dependency-type: "production"
+        # 0.x.y versions can introduce breaking changes in minor bumps, so we review them individually
+        exclude-patterns:
+          - "fastapi"
+        update-types:
+          - "minor"
+          - "patch"
+      development:
+        dependency-type: "development"
+        exclude-patterns:
+          - "ruff"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: chore
+      include: scope
