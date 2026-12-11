@@ -1,0 +1,20 @@
+{
+  "$schema": "https://dprint.dev/schemas/v0.json",
+  "incremental": true,
+  "json": {},
+  "yaml": {},
+  "markdown": {},
+  "toml": {},
+  "includes": ["**/*.{json,jsonc,yaml,yml,md,toml}"],
+  "excludes": [
+    ".pytest_cache/**",
+    "**/.venv/**",
+    "CHANGELOG.md",
+  ],
+  "plugins": [
+    "npm:@dprint/json@0.28.3",
+    "npm:dprint-plugin-yaml@0.6.0",
+    "npm:@dprint/markdown@0.31.1",
+    "npm:@dprint/toml@0.11.3",
+  ],
+}
