@@ -27,11 +27,13 @@ Thank you for considering contributing to fastapi-jwks! We appreciate your help 
 ## Running tests
 
 To run tests:
+
 ```sh
 pytest
 ```
 
 To run tests with coverage:
+
 ```sh
 pytest --cov=fastapi_jwks
 ```
@@ -39,11 +41,13 @@ pytest --cov=fastapi_jwks
 ## Code style
 
 We use the following tools to maintain code quality:
+
 - `ruff` for both linting and formatting
 - `ty` for type checking
 - [`hk`](https://hk.jdx.dev) Git hooks to automate checks
 
 Please make sure your code passes all checks before submitting a PR:
+
 ```sh
 hk check --all
 ```
