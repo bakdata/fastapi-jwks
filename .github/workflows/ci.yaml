@@ -1,24 +1,58 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-    tags: ["*"]
   pull_request:
-    branches: [main]
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version-file: .tool-versions
+
+      - name: Check uv.lock
+        run: uv lock --check
+
+      - name: Lint (ruff)
+        run: uv run --frozen ruff check . --config pyproject.toml --no-fix --output-format=github
+
+      - name: Typing (ty)
+        run: uv run --frozen ty check --output-format=github
+
+  format:
+    name: Format
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version-file: .tool-versions
+
+      - name: ruff
+        run: uv run --frozen ruff format --check
+
   test:
-    name: test
-    runs-on: ubuntu-24.04
+    name: Test
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.12", "3.13", "3.14"]
-    defaults:
-      run:
-        shell: bash
-
+        python-version: ["3.12", "3.13", "3.14", "3.15"]
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
@@ -28,17 +62,16 @@ jobs:
           version-file: .tool-versions
           python-version: ${{ matrix.python-version }}
 
-      - name: Check uv.lock
-        run: uv lock --check
-
-      - name: Lint (ruff)
-        run: uv run --frozen ruff check . --config pyproject.toml --no-fix --output-format github
-
-      - name: Formatting (ruff)
-        run: uv run --frozen ruff format --check
-
-      - name: Typing (ty)
-        run: uv run --frozen ty check
-
       - name: Test
         run: uv run --frozen pytest tests
+
+  # composite job as required status check for branch protection
+  ci-success:
+    name: CI success
+    needs: [lint, format, test]
+    if: ${{ always() }}
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Fail if any required job failed or was cancelled
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
+        run: exit 1
