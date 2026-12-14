@@ -1,8 +1,25 @@
 [tool.bumpversion]
 current_version = "2.0.2"
+parse = """(?x)
+    (?P<major>[0-9]+)
+    \\.(?P<minor>[0-9]+)
+    \\.(?P<patch>[0-9]+)
+    (?:-(?P<release>dev))?
+"""
+serialize = [
+  "{major}.{minor}.{patch}-{release}",
+  "{major}.{minor}.{patch}",
+]
 
 pre_commit_hooks = [
   "uv lock --no-refresh --upgrade-package=fastapi-jwks",
+]
+
+[tool.bumpversion.parts.release]
+optional_value = "release"
+values = [
+  "dev",
+  "release",
 ]
 
 [[tool.bumpversion.files]]
