@@ -375,7 +375,6 @@ version = "3.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "cachetools" },
-    { name = "cryptography" },
     { name = "fastapi" },
     { name = "httpx2" },
     { name = "pydantic" },
@@ -384,6 +383,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "cryptography" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "pytest-clarity" },
@@ -397,15 +397,15 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "cachetools", specifier = ">=5.3.3" },
-    { name = "cryptography", specifier = ">=44.0.2" },
     { name = "fastapi", specifier = ">=0.111.0,<1.0" },
     { name = "httpx2", specifier = ">=2.0.0,<3" },
     { name = "pydantic", specifier = ">=2.7.1" },
-    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.8.0" },
+    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.15.0" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "cryptography", specifier = ">=50.0.0" },
     { name = "pytest", specifier = ">=8.3.3,<10" },
     { name = "pytest-asyncio", specifier = ">=1.1.0,<2" },
     { name = "pytest-clarity", specifier = ">=1.0.1,<2" },
