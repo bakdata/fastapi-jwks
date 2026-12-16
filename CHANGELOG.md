@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.1](https://github.com/bakdata/fastapi-jwks/tree/3.0.1) - 2026-12-16
+### What's changed
+
+* chore(deps): bump pyjwt from 2.13.0 to 2.15.0 by @dependabot[bot] in [#234](https://github.com/bakdata/fastapi-jwks/pull/234)
+
+* chore(deps): bump anyio from 4.12.1 to 4.14.2 by @dependabot[bot] in [#235](https://github.com/bakdata/fastapi-jwks/pull/235)
+
+* chore(deps): bump pygments from 2.19.2 to 2.20.0 by @dependabot[bot] in [#236](https://github.com/bakdata/fastapi-jwks/pull/236)
+
+* fix(deps): require pyjwt>=2.15.0 by @disrupted in [#237](https://github.com/bakdata/fastapi-jwks/pull/237)
+
+
+**Full Changelog**: https://github.com/bakdata/fastapi-jwks/compare/3.0.0...3.0.1
+
 ## [3.0.0](https://github.com/bakdata/fastapi-jwks/tree/3.0.0) - 2026-12-14
 ### What's changed
 

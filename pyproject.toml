@@ -1,6 +1,6 @@
 [project]
 name = "fastapi-jwks"
-version = "3.0.0"
+version = "3.0.1"
 description = "A library designed to facilitate the integration of JSON Web Key Set (JWKS) with FastAPI applications"
 authors = [{ name = "bakdata" }]
 requires-python = ">=3.12"
